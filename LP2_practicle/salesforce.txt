@@ -1,0 +1,63 @@
+File → New → Visualforce Page
+Page Name:CalculatorPage(html)
+
+<apex:page controller="calci">
+    <apex:form >
+        <apex:sectionHeader title="My Calculator" subtitle="Input your numbers below" />
+        
+        <apex:pageBlock title="Calculator Board">
+            <apex:pageBlockSection columns="1">
+                <apex:inputText value="{!value1}" label="Number 1" />
+                <apex:inputText value="{!value2}" label="Number 2" />
+            </apex:pageBlockSection>
+
+            <apex:pageBlockButtons location="bottom">
+                <apex:commandButton value="Add" action="{!add}" reRender="resBlock" />
+                <apex:commandButton value="Subtract" action="{!subtract}" reRender="resBlock" />
+                <apex:commandButton value="Multiply" action="{!multiply}" reRender="resBlock" />
+                <apex:commandButton value="Divide" action="{!divide}" reRender="resBlock" />
+                <apex:commandButton value="Clear" action="{!clear}" reRender="resBlock" />
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+
+        <apex:pageBlock title="Result" id="resBlock">
+            <apex:pageBlockSection columns="1">
+                <apex:outputText value="{!result}" />
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>
+
+File → New → Apex Class
+Class - calci
+public class calci {
+    public Double value1 {get; set;}
+    public Double value2 {get; set;}
+    public Double result {get; set;}
+
+    public void add() {
+        result = value1 + value2;
+    }
+
+    public void subtract() {
+        result = value1 - value2;
+    }
+
+    public void multiply() {
+        result = value1 * value2;
+    }
+
+    public void divide() {
+        if (value2 != 0 && value2 != null) {
+            result = value1 / value2;
+        } else {
+            result = 0;
+        }
+    }
+
+    public void clear() {
+        value1 = null;
+        value2 = null;
+        result = null;
+    }
+}
