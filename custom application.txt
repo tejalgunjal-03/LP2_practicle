@@ -1,0 +1,13 @@
+click-->object manager
+at right corner-->click create-->new custom object
+save
+
+then click-->adds fields and relationships#here we create column
+
+then click-->setup-->tab(for the objects we created create custom object tabs)
+
+then click-->setup-->app_manager-->new lighting app-->add tabs we created
+
+last add-->system administrator
+
+then setup-->application name enter in a app launcher
